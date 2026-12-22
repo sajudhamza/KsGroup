@@ -287,12 +287,6 @@ export function weekDates(weekStart) {
   })
 }
 
-/** The weekday index (Mon = 0) of an ISO date. */
-export function weekdayIndex(iso) {
-  const [y, m, d] = iso.split('-').map(Number)
-  return (new Date(y, m - 1, d).getDay() + 6) % 7
-}
-
 export function shiftLabel(service) {
   return `${service.name} ${formatTime(service.start)}–${formatTime(service.end)}`
 }

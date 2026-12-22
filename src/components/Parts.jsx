@@ -24,11 +24,6 @@ export const LogoPlate = ({ size = 'md', color = 'var(--cream)' }) => {
   )
 }
 
-// LOGO MARK ONLY (monogram, no text) — for tight spots
-export const LogoMark = ({ size = 44 }) => (
-  <img src="/img/Brand/ks-monogram-gold.png" alt="KS" style={{ height: size, width: 'auto', display: 'block' }}/>
-)
-
 // Top nav (sticky) — desktop links inline, mobile collapses to a hamburger
 export const TopNav = ({ active = 'Portfolio', onNav }) => {
   const items = ['Portfolio', 'The Group', 'Team', 'Press', 'Technology', 'Contact']

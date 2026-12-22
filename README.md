@@ -1,123 +1,58 @@
-# KS Hospitality Group — Website Source
+# KS Hospitality Group — website
 
-A single-page React site built with **Vite**. Dark, cinematic, fully responsive (desktop + tablet + mobile with a hamburger nav).
+Source for [kshospitalitygroup.com](https://www.kshospitalitygroup.com): a single-page React site built with Vite, hosted on AWS Amplify.
 
-## Quick start
+## Run it
 
 ```bash
-npm install        # one-time
-npm run dev        # start dev server (HMR + LAN access)
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:5174` in your browser.
+Opens at `http://localhost:5174`. `npm run build` writes the static site to `dist/`; `npm run preview` serves that build.
 
-The dev server also prints a **Network** URL (e.g. `http://192.168.1.x:5174`). Visit that from your phone on the same Wi-Fi to test mobile.
+## What is in here
 
-### Venue microsites (`/maine-grill`)
-
-The Maine Grill is bundled on the same domain:
-
-| URL | Venue |
-|-----|--------|
-| `www.kshospitalitygroup.com/maine-grill/` | The Maine Grill (Lewiston, ME) |
-
-| Command | What it does |
+| Path | What it is |
 |---|---|
-| `npm run prepare-microsites` | Prepares The Maine Grill into `public/` |
-| `npm run prepare-maine-grill` | Builds `../The-Maine-Grill` into `public/maine-grill/` |
-| `npm run dev` | Prepares microsites, then starts KS Group — try `/maine-grill/` |
-| `npm run build` | Prepares microsites and builds `dist/` |
+| `index.html` | Vite entry page: meta tags, fonts, splash screen |
+| `src/main.jsx`, `src/App.jsx` | React mount and the page switch (`?page=portfolio`, `?page=team`, …) |
+| `src/data.js` | All site content: brand copy, contact details, properties, categories, team, press |
+| `src/styles.css` | All styling and the responsive breakpoints (1024 / 768 / 480 px) |
+| `src/components/Parts.jsx` | Shared UI: top nav, logo plate, photo, property card, footer |
+| `src/pages/Home.jsx` | Homepage |
+| `src/pages/Pages.jsx` | Portfolio, The Group, Team, Press, Property detail, Contact |
+| `src/pages/Technology.jsx` | Technology overview: one card per in-house app |
+| `src/pages/RateIntel.jsx`, `src/lib/rateIntel.js` | RateIQ: compares a hotel's nightly rates with competitors |
+| `src/pages/Rostering.jsx`, `src/lib/rostering.js`, `src/lib/hotelRostering.js` | Smart Rostering for restaurants and for hotels |
+| `src/components/VoiceAssistant.jsx`, `src/lib/voiceAssistant/` | On-site assistant: answers from `data.js` by keyword matching, with browser speech input and output |
+| `workers/liteapi-proxy.js` | Cloudflare Worker that RateIQ calls; it holds the liteAPI key as a secret |
+| `public/img/` | Photos and logos, served at `/img/…` |
+| `public/maine-grill/` | Built copy of The Maine Grill site, served at `/maine-grill/` |
+| `public/phd-terrace/` | Standalone "Open for Events" landing page, served at `/phd-terrace/` |
+| `scripts/` | Build step that refreshes `public/maine-grill/` |
+| `amplify.yml` | Amplify build settings and the `/maine-grill` redirects |
 
-**Source files:** Maine Grill builds from `../The-Maine-Grill`. If the source is missing but `public/maine-grill/` exists, the build keeps the existing copy (for CI/deploy).
+## Editing content
 
-**After deploy:** AWS Amplify uses `amplify.yml` (trailing-slash redirects + SPA fallback for `/maine-grill/*`).
+Properties, team, press and contact details all live in `src/data.js`. Images go in `public/img/` and are referenced as `/img/your-file.jpg`.
 
-**Local dev:** KS Group runs on **port 5174** (`http://localhost:5174/`). Clarion and other Vite apps may use 5173 — use the KsGroup terminal. Open the microsite at `/maine-grill/` (restart `npm run dev` after pulling if that path shows the main KS site instead).
+Colours are CSS variables at the top of `src/styles.css` (`--bg`, `--cream`, `--accent`, `--accent-2`).
 
+## The Maine Grill microsite
 
-## File structure
+The Maine Grill is a separate project kept next to this one in `../The-Maine-Grill`. `npm run dev` and `npm run build` first run `scripts/prepare-microsites.py`, which builds that project with the base path `/maine-grill/` and copies the result into `public/maine-grill/`.
 
-```
-site/
-├── index.html               ← Vite entry, links /src/main.jsx
-├── package.json             ← scripts + deps
-├── vite.config.js           ← Vite config (port 5174, LAN access)
-├── public/
-│   └── img/                 ← all images, served at /img/* in the browser
-└── src/
-    ├── main.jsx             ← React mount + splash hide
-    ├── App.jsx              ← state-based page router
-    ├── data.js              ← ALL content (properties, team, copy, contact)
-    ├── styles.css           ← global CSS + responsive breakpoints
-    ├── components/
-    │   └── Parts.jsx        ← TopNav (with hamburger), LogoPlate, Photo, PropertyCard, Footer, Kicker
-    └── pages/
-        ├── Home.jsx         ← homepage
-        └── Pages.jsx        ← Portfolio, The Group, Team, Property detail, Contact
-```
+When the source folder is missing, as it is on Amplify, the script keeps the copy already committed in `public/maine-grill/`. So after changing The Maine Grill, run a build here and commit the updated `public/maine-grill/`.
 
-## How to edit
+## RateIQ and the liteAPI key
 
-### Properties, team, contact, copy
-All content lives in `src/data.js`. Edit it and the site hot-reloads.
-
-```js
-// src/data.js
-{
-  id: 'elsie',
-  name: 'Elsie Rooftop',
-  cat: 'Rooftop', catSlug: 'rooftops',
-  loc: 'Midtown, NY',
-  url: 'https://www.elsierooftop.com',
-  img: '/img/cat-rooftops.jpg',     // path is rooted at /img/* (served from public/img/)
-  kind: 'photo',                    // 'photo' for environmental shots; 'logo' for centered logo marks
-  featured: true,                   // optional — marks the homepage hero card
-  blurb: '...',
-}
-```
-
-### Add / change images
-Drop files into `public/img/`. Reference them as `/img/your-file.jpg` (no `public/` prefix in the URL).
-
-### Change colors
-`src/styles.css`, top of the file (`:root` block):
-- `--bg` → main background (charcoal)
-- `--cream` → main text color
-- `--accent` / `--accent-2` → oxblood red used for buttons & highlights
-
-### Pages / layout
-- Homepage: `src/pages/Home.jsx`
-- Portfolio / About / Team / Property / Contact: `src/pages/Pages.jsx`
-- Shared UI (nav, footer, photo cards): `src/components/Parts.jsx`
-
-## Responsive design
-
-Three breakpoints in `src/styles.css`:
-- `≤ 1024px` — tablet: typography down a notch, container padding tightened
-- `≤ 768px`  — phone: hamburger nav, single-column layout, fluid photo aspect ratios, iOS safe-area insets
-- `≤ 480px`  — small phone: one more typography step down
-
-`prefers-reduced-motion` is respected (Ken Burns / fade animations disable).
-
-## Production to-do list
-
-This is a marketing site without a backend. To go live you'll still want:
-
-1. **Contact form** — currently decorative. Drop in [Formspree](https://formspree.io) by changing the `<form>` to `<form action="https://formspree.io/f/YOUR_ID" method="POST">` (see `src/pages/Pages.jsx`, `HiFiContact`).
-2. **Analytics** — paste a Google Analytics / Plausible snippet into `index.html` `<head>`.
-3. **Real photos** — replace placeholders in `public/img/` with high-res environmental shots (≥1600px wide).
-4. **CMS** (optional) — wire `KS_DATA` to Contentful / Sanity if non-developers need to edit content.
+RateIQ never holds the liteAPI key. The browser calls the Cloudflare Worker in `workers/liteapi-proxy.js`, which adds the key from its `LITEAPI_KEY` secret and only answers the KS site origins. The Worker is deployed by hand from the Cloudflare dashboard; the steps are at the top of that file. Its URL is set as `PROXY` in `src/lib/rateIntel.js`.
 
 ## Deploy
 
-`npm run build` produces a static `dist/` folder. Drop it onto:
+Pushing to `main` triggers Amplify, which runs `npm ci` and `npm run build` and publishes `dist/`. `node_modules/` and `dist/` are not committed.
 
-| Host | Notes | Cost |
-|---|---|---|
-| **Netlify** | Connect the repo or drag-drop `dist/` to [Netlify Drop](https://app.netlify.com/drop). Auto-detects Vite. | Free |
-| **Cloudflare Pages** | Build command `npm run build`, output `dist`. Fastest CDN. | Free |
-| **Vercel** | Auto-detects Vite. | Free |
+## Known gap
 
-All three give you a live URL in under a minute.
-
-— Generated April 2026
+The contact form on the Contact page does not send anything yet; the email links beside it do work.

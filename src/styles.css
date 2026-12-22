@@ -75,7 +75,6 @@
 /* Layout */
 .ks .container { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
 .ks .rule { height: 1px; background: var(--line); }
-.ks .rule-cream { height: 1px; background: rgba(237,230,216,0.18); }
 
 /* Sections */
 .ks section { position: relative; }
@@ -118,7 +117,6 @@
   color: var(--cream-2);
 }
 .ks .tag-active { border-color: var(--cream); color: var(--cream); background: rgba(237,230,216,0.06); }
-.ks .tag-accent { border-color: var(--accent-2); color: var(--accent-2); }
 
 /* Kicker (mono uppercase label) */
 .ks .kicker {
@@ -194,34 +192,6 @@
   mix-blend-mode: overlay;
 }
 
-/* Property logo chip — small frosted square overlaid on a property photo
-   to surface the brand mark without hiding the image. */
-.ks .property-logo-chip {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 64px;
-  height: 64px;
-  background: rgba(14, 13, 11, 0.55);
-  border: 1px solid rgba(237, 230, 216, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  z-index: 2;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-.ks .property-logo-chip img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: brightness(0) invert(0.95);
-  opacity: 0.92;
-}
-
 /* Photo placeholder — dark vignette stripes labeled with what goes there */
 .ks .ph {
   background:
@@ -293,7 +263,6 @@
   to { transform: scale(1); }
 }
 .ks .reveal { animation: ks-fade-up 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-.ks .reveal-slow { animation: ks-fade-up 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 .ks .reveal-fade { animation: ks-fade 1.6s ease both; }
 .ks .ken-burns { animation: ks-zoom-out 12s ease-out both; transform-origin: 50% 60%; }
 
@@ -341,25 +310,6 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
-}
-.ks-plate-mark {
-  width: 44px; height: 44px;
-  border: 1px solid var(--cream);
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-}
-.ks-plate-mark::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgba(237,230,216,0.3);
-}
-.ks-plate-mark span {
-  font-family: var(--serif);
-  font-size: 22px;
-  letter-spacing: -1px;
-  color: var(--cream);
-  line-height: 1;
 }
 .ks-plate-text {
   display: flex;
@@ -561,7 +511,6 @@
   /* --- Nav: hamburger mode --- */
   .ks-nav-bar { padding: 14px 20px; gap: 12px; }
   .ks-nav-links { display: none; }
-  .ks-nav-cta { display: none !important; }
   .ks-nav-toggle { display: block; margin-left: auto; }
 
   /* --- Collapse all multi-column inline grids to a single column --- */
@@ -699,9 +648,6 @@
     text-align: left !important;
     gap: 8px !important;
   }
-
-  /* --- Property logo chip: smaller on phones --- */
-  .ks .property-logo-chip { width: 48px; height: 48px; padding: 7px; top: 10px; right: 10px; }
 
   /* --- Word-break long emails on small screens --- */
   .ks .title-m { overflow-wrap: anywhere; }
@@ -1167,7 +1113,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ks .ken-burns,
   .ks .reveal,
-  .ks .reveal-slow,
   .ks .reveal-fade,
   .ks .marquee { animation: none !important; }
   .ks .img-real img { transition: none !important; }

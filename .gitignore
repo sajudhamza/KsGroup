@@ -1,0 +1,9 @@
+# installed packages and build output — Amplify runs `npm ci && npm run build`
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+
+# local tooling
+.claude/
